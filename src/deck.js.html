@@ -1,0 +1,27 @@
+<script>
+(function(){
+  var deck=document.getElementById('deck');if(!deck)return;
+  var list=deck.dataset.list.split(','),n=list.length,img=document.getElementById('deckImg'),no=document.getElementById('deckNo'),rg=document.getElementById('deckRange'),cur=1,K='essential-slide';
+  try{cur=Math.min(n,Math.max(1,+localStorage.getItem(K)||1))}catch(e){}
+  function src(i){return 'slides/'+list[i-1]+'.webp'}
+  function go(i){cur=Math.min(n,Math.max(1,i));img.src=src(cur);img.alt='슬라이드 '+cur;no.textContent=cur+' / '+n;rg.value=cur;
+    try{localStorage.setItem(K,cur)}catch(e){}
+    if(cur<n){var p=new Image();p.src=src(cur+1)}}
+  document.getElementById('deckPrev').addEventListener('click',function(){go(cur-1)});
+  document.getElementById('deckNext').addEventListener('click',function(){go(cur+1)});
+  rg.addEventListener('input',function(){go(+rg.value)});
+  img.addEventListener('click',function(e){var r=img.getBoundingClientRect();go(cur+((e.clientX-r.left)<r.width/2?-1:1))});
+  document.addEventListener('keydown',function(e){
+    var s=document.getElementById('slides');if(!s.classList.contains('on')||e.target===rg)return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  });
+  var fb=document.getElementById('deckFull');
+  fb.addEventListener('click',function(){
+    if(document.fullscreenElement){document.exitFullscreen();return}
+    if(deck.requestFullscreen)deck.requestFullscreen().catch(function(){fb.textContent='전체 화면을 쓸 수 없는 환경입니다'});
+    else fb.textContent='전체 화면을 쓸 수 없는 환경입니다';
+  });
+  go(cur);
+})();
+</script>
