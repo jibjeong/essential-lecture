@@ -46,7 +46,7 @@ Claude Code에 "3번 실습에 이 내용 추가해줘"처럼 말로 시켜도 �
 
 `site/` 폴더가 그대로 웹사이트입니다. 정적 파일만 있어서 어느 호스팅에나 올릴 수 있습니다.
 
-- **GitHub Pages**: 저장소 Settings → Pages → Source를 "GitHub Actions"로 바꾸면 `.github/workflows/pages.yml`이 푸시할 때마다 빌드하고 배포합니다. 무료 계정은 공개 저장소에서만 됩니다.
+- **GitHub Pages (현재 방식)**: `main`에 푸시하면 `.github/workflows/pages.yml`이 사이트를 다시 만들어 `gh-pages` 브랜치에 올리고, GitHub Pages가 그 브랜치를 서비스합니다. 주소는 https://jmleetpl.github.io/essential-lecture/ 입니다. 저장소 Settings → Pages의 Source가 "Deploy from a branch", 브랜치가 `gh-pages` / `(root)`여야 합니다.
 - **Vercel / Netlify**: 저장소를 연결하고 Build command `python3 build.py`, Output directory `site`로 설정합니다. 비공개 저장소도 됩니다.
 
 ## claude.ai 아티팩트 버전
