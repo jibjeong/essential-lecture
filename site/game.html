@@ -372,12 +372,12 @@ details>*:not(summary){margin:.8rem 4px 4px}
 <section class="lesson" id="agent-first" data-nav="Agent 실습 1" data-group="먼저 돌려두기" data-sub="하네스 구성 후 연구 3개를 병렬 실행" data-track>
   <p class="eyebrow">먼저 돌려두기 <span class="tool">Claude Code · Codex</span></p>
   <h1>Agent 실습 1: 하네스를 짜고 연구를 병렬로 돌리기</h1>
-  <p class="lede">가장 어렵지만 가장 오래 걸리므로 먼저 실행해 둡니다. 아래 프롬프트를 순서대로 하나씩 넣으세요. 괄호에는 가지고 있는 데이터 이름을 적습니다.</p>
+  <p class="lede">가장 어렵지만 가장 오래 걸리므로 먼저 실행해 둡니다. 아래 프롬프트를 순서대로 하나씩 넣으세요.</p>
 
   <ol class="steps">
-    <li><p>하네스 규칙에 따라 연구용 하네스를 구성합니다.</p>
-      <div class="prompt"><div class="prompt-h"><span>프롬프트</span><button type="button" class="copy">복사</button></div><p class="prompt-t">https://github.com/revfactory/harness 이 규칙에 따라 이 (  )가지고 할 수 있는 여러 가지 연구를 위한 하네스 구성</p></div></li>
-    <li><p>의학연구 스킬을 세팅합니다.</p>
+    <li><p>하네스 규칙에 따라 연구용 하네스를 구성합니다. <strong>괄호 안에는 실습 데이터 이름 <code>GLP1_MI_RCT_data</code>를 넣습니다.</strong> 아래 프롬프트에는 이미 넣어 두었습니다. 파일은 <a href="#prep">준비물 설치</a>에서 받은 <code>GLP1_MI_RCT_data.xlsx</code>이고 “실습” 폴더에 있어야 합니다.</p>
+      <div class="prompt"><div class="prompt-h"><span>프롬프트</span><button type="button" class="copy">복사</button></div><p class="prompt-t">https://github.com/revfactory/harness 이 규칙에 따라 이 (GLP1_MI_RCT_data)가지고 할 수 있는 여러 가지 연구를 위한 하네스 구성</p></div></li>
+    <li><p>의학연구 스킬을 세팅합니다. <strong>방금 쓰던 같은 창에 이어서 넣거나, Codex 창에 넣습니다.</strong></p>
       <div class="prompt"><div class="prompt-h"><span>프롬프트</span><button type="button" class="copy">복사</button></div><p class="prompt-t">https://github.com/Aperivue/medsci-skills 이거 세팅해줘</p></div></li>
     <li><p>리뷰어 에이전트와 연구 주제 폴더를 만듭니다.</p>
       <div class="prompt"><div class="prompt-h"><span>프롬프트</span><button type="button" class="copy">복사</button></div><p class="prompt-t">비판적인 리뷰어 에이전트를 세팅하고 최소 3라운드 돌리도록 짜고, 3가지 정도 연구 주제 정해서 폴더 각각 만들어라</p></div></li>
