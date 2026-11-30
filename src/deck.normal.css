@@ -20,4 +20,4 @@
 .rail .theme{margin-top:auto}
 .rail .theme+.switch{margin-top:0}
 .topbar .theme{background:var(--bg);color:var(--ink);padding:.15rem .6rem}
-#liver-train .prompt-t{max-height:15rem;overflow-y:auto}
+#liver-train .prompt-t,#cvat .prompt-t{max-height:15rem;overflow-y:auto}
