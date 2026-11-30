@@ -20,4 +20,5 @@
 .rail .theme{margin-top:auto}
 .rail .theme+.switch{margin-top:0}
 .topbar .theme{background:var(--bg);color:var(--ink);padding:.15rem .6rem}
-#liver-train .prompt-t,#cvat .prompt-t{max-height:15rem;overflow-y:auto}
+#liver-train .prompt-t,#cvat .prompt-t:not(.short){max-height:15rem;overflow-y:auto}
+h2 small{font-size:.72rem;font-weight:900;background:var(--ink);color:var(--bg);padding:.1rem .45rem;margin-left:.4rem;vertical-align:middle;white-space:nowrap}
