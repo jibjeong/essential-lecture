@@ -15,3 +15,8 @@
 .dl{display:inline-block;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:.55rem 1rem;font-weight:700;text-decoration:none}
 .dl:hover{background:var(--yellow);color:#111}
 .files a{text-decoration-thickness:1px}
+.theme{border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:.45rem .7rem;font-size:.86rem;font-weight:700;text-align:center}
+.theme:hover{background:var(--yellow);color:#111}
+.rail .theme{margin-top:auto}
+.rail .theme+.switch{margin-top:0}
+.topbar .theme{background:var(--bg);color:var(--ink);padding:.15rem .6rem}

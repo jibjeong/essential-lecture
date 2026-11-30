@@ -95,6 +95,14 @@
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){var lb=document.querySelector('.lb');if(lb)lb.remove();drawer(false)}});
 
+  // light / dark toggle
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+  var tbtns=[];
+  function tlabel(){tbtns.forEach(function(b){b.textContent=isDark()?'흰 화면으로':'검은 화면으로'})}
+  function tmake(){var b=document.createElement('button');b.type='button';b.className='theme';b.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('essential-theme',n)}catch(e){}tlabel()});tbtns.push(b);return b}
+  var sw=rail.querySelector('.switch');if(sw)rail.insertBefore(tmake(),sw);else rail.appendChild(tmake());
+  var tb=document.querySelector('.topbar');tb.insertBefore(tmake(),document.getElementById('topCount'));
+  tlabel();
   paint();show();
   window.addEventListener('load',function(){window.scrollTo(0,0)});
 })();
