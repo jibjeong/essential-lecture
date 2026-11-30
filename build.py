@@ -64,9 +64,9 @@ def make(kind, out, meter, other_url, other_label):
     print(out, os.path.getsize(out) // 1024, 'KB')
 
 if TARGET == 'web':
-    make('normal', 'site/index.html', '실습 진행 0 / 17', 'game.html', '게임 버전으로 보기')
-    make('game', 'site/game.html', 'LV.1  EXP 0/17', 'index.html', '일반 버전으로 보기')
+    make('normal', 'site/index.html', '실습 진행 0 / 16', 'game.html', '게임 버전으로 보기')
+    make('game', 'site/game.html', 'LV.1  EXP 0/16', 'index.html', '일반 버전으로 보기')
 else:
-    make('normal', 'out/artifact-normal.html', '실습 진행 0 / 17', GAME_ARTIFACT, '게임 버전으로 보기')
-    make('game', 'out/artifact-game.html', 'LV.1  EXP 0/17', NORMAL_ARTIFACT, '일반 버전으로 보기')
+    make('normal', 'out/artifact-normal.html', '실습 진행 0 / 16', GAME_ARTIFACT, '게임 버전으로 보기')
+    make('game', 'out/artifact-game.html', 'LV.1  EXP 0/16', NORMAL_ARTIFACT, '일반 버전으로 보기')
 print('slides', len(slides), 'excluded', sorted(EXCLUDE_SLIDES))
