@@ -11,3 +11,5 @@
 .deck:fullscreen .deck-stage img{max-height:100%}
 .switch{display:block;margin-top:auto;background:var(--panel);color:var(--cyan);padding:.5rem .7rem;text-decoration:none;font-family:var(--ui);font-size:14px;text-align:center;box-shadow:0 0 0 2px var(--dim)}
 .switch:hover{color:var(--yellow)}
+.dl{display:inline-block;background:var(--yellow);color:var(--black);padding:.5rem 1rem;font-family:var(--ui);text-decoration:none;box-shadow:inset -4px -4px 0 0 rgba(0,0,0,.28);margin:4px}
+.dl:hover{background:var(--lime);color:var(--black)}

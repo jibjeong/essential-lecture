@@ -203,6 +203,8 @@ details>*:not(summary){margin:.8rem 4px 4px}
 .deck:fullscreen .deck-stage img{max-height:100%}
 .switch{display:block;margin-top:auto;background:var(--panel);color:var(--cyan);padding:.5rem .7rem;text-decoration:none;font-family:var(--ui);font-size:14px;text-align:center;box-shadow:0 0 0 2px var(--dim)}
 .switch:hover{color:var(--yellow)}
+.dl{display:inline-block;background:var(--yellow);color:var(--black);padding:.5rem 1rem;font-family:var(--ui);text-decoration:none;box-shadow:inset -4px -4px 0 0 rgba(0,0,0,.28);margin:4px}
+.dl:hover{background:var(--lime);color:var(--black)}
 </style>
 
 </head>
@@ -254,7 +256,7 @@ details>*:not(summary){margin:.8rem 4px 4px}
 <section class="lesson" id="slides" data-nav="강의 슬라이드" data-group="안내" data-sub="워크샵 발표 자료를 한 장씩 넘겨 보기">
   <p class="eyebrow">강의 자료</p>
   <h1>강의 슬라이드</h1>
-  <p class="lede">2026년 11월 워크샵 강의록입니다. 버튼이나 키보드 좌우 화살표로 넘기고, 핸드폰에서는 화면 왼쪽과 오른쪽을 눌러 넘깁니다.</p>
+  <p class="lede">버튼이나 키보드 좌우 화살표로 넘기고, 핸드폰에서는 화면 왼쪽과 오른쪽을 눌러 넘깁니다.</p>
   <div class="deck" id="deck" data-list="001,002,003,004,005,006,007,008,009,010,011,012,013,014,015,016,017,018,019,020,021,022,023,024,025,026,027,028,029,030,031,032,033,034,035,036,037,038,039,040,041,042,043,044,045,046,047,048,049,050,051,052,053,054,055,056,057,058,059,060,061,062,064,065,066,067,068,069,070,071,072,073,074,075,076,077,078,079,080,081,082,083,084,085,086,087,088,089,090,091,092,093,094,095,096,097,098">
     <div class="deck-stage"><img id="deckImg" src="slides/001.webp" alt="슬라이드 1"></div>
     <div class="deck-bar">
@@ -276,20 +278,17 @@ details>*:not(summary){margin:.8rem 4px 4px}
   <ol class="steps">
     <li><p><strong>바탕화면에 “실습” 폴더를 만듭니다.</strong></p></li>
     <li>
-      <p><strong>샘플 데이터를 내려받아 “실습” 폴더에 넣습니다.</strong> 파일은 노션 원본 페이지에 첨부되어 있습니다. ZIP 파일에서 오류가 나면 아래 파일을 하나씩 받으세요.</p>
-      <p><a href="https://app.notion.com/p/329eb21fb59180868d7de64b49670fe0">노션 원본 페이지에서 샘플 데이터 받기</a></p>
+      <p><strong>샘플 데이터를 내려받아 “실습” 폴더에 넣습니다.</strong> 아래 버튼을 누르면 전체가 한 번에 받아집니다. ZIP 파일에서 오류가 나면 파일을 하나씩 눌러 받으세요.</p>
+      <p><a class="dl" href="files/practice-data.zip" download="실습용데이터.zip">실습용데이터.zip 한 번에 받기</a></p>
       <ul class="files">
-        <li>실습용데이터.zip</li>
-        <li>Adjusted_TVR_Survival_Data_Final.xlsx</li>
-        <li>GPT_sample.xlsx</li>
-        <li>sankey.xlsx</li>
-        <li>NEJM_AI_AI-Enabled_Parkinsons_Disease_Screening_Using_Small_Videos.pdf</li>
-        <li>Untitled.xlsx</li>
-        <li>NanumGothic.ttf</li>
-        <li>GLP1_AMI_연구계획서_v1.0.docx</li>
-        <li>GLP1_MI_RCT_data.xlsx</li>
-        <li>GLP1_MI_RCT_EDA.xlsx</li>
-        <li>PCI_MACE_LR_data.xlsx</li>
+        <li><a href="files/Adjusted_TVR_Survival_Data_Final.xlsx" download>Adjusted_TVR_Survival_Data_Final.xlsx</a></li>
+        <li><a href="files/GPT_sample.xlsx" download>GPT_sample.xlsx</a></li>
+        <li><a href="files/sankey.xlsx" download>sankey.xlsx</a></li>
+        <li><a href="files/NanumGothic.ttf" download>NanumGothic.ttf</a></li>
+        <li><a href="files/GLP1_AMI_%EC%97%B0%EA%B5%AC%EA%B3%84%ED%9A%8D%EC%84%9C_v1.0.docx" download>GLP1_AMI_연구계획서_v1.0.docx</a></li>
+        <li><a href="files/GLP1_MI_RCT_data.xlsx" download>GLP1_MI_RCT_data.xlsx</a></li>
+        <li><a href="files/GLP1_MI_RCT_EDA.xlsx" download>GLP1_MI_RCT_EDA.xlsx</a></li>
+        <li><a href="files/PCI_MACE_LR_data.xlsx" download>PCI_MACE_LR_data.xlsx</a></li>
       </ul>
     </li>
     <li>

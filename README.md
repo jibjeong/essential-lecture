@@ -17,6 +17,7 @@ src/deck.*            강의 슬라이드 넘기기 화면
 site/                 배포되는 폴더. index.html, game.html은 build.py가 만듭니다.
 site/img/             실습 화면 캡처
 site/slides/          강의 슬라이드(PDF 한 쪽당 이미지 한 장, 001.webp부터)
+site/files/           내려받는 실습 데이터. build.py의 FILES 목록과 맞춰야 합니다.
 site/fonts/           게임판 픽셀 글꼴 Galmuri (SIL OFL 1.1)
 build.py              빌드 스크립트
 ```

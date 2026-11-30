@@ -18,6 +18,22 @@ slides = sorted(f[:-5] for f in os.listdir('site/slides') if f.endswith('.webp')
 content = R('src/content.html').replace('{{SLIDES}}', str(len(slides))) \
     .replace('{{SLIDELIST}}', ','.join(slides)).replace('{{SLIDE1}}', slides[0])
 
+FILES = ['Adjusted_TVR_Survival_Data_Final.xlsx', 'GPT_sample.xlsx', 'sankey.xlsx', 'NanumGothic.ttf',
+         'GLP1_AMI_연구계획서_v1.0.docx', 'GLP1_MI_RCT_data.xlsx', 'GLP1_MI_RCT_EDA.xlsx', 'PCI_MACE_LR_data.xlsx']
+NOTION = 'https://app.notion.com/p/329eb21fb59180868d7de64b49670fe0'
+if TARGET == 'web':
+    from urllib.parse import quote
+    for f in FILES + ['practice-data.zip']:
+        assert os.path.exists('site/files/' + f), f
+    intro = '아래 버튼을 누르면 전체가 한 번에 받아집니다. ZIP 파일에서 오류가 나면 파일을 하나씩 눌러 받으세요.'
+    files = ('      <p><a class="dl" href="files/practice-data.zip" download="실습용데이터.zip">실습용데이터.zip 한 번에 받기</a></p>\n      <ul class="files">\n'
+             + ''.join('        <li><a href="files/%s" download>%s</a></li>\n' % (quote(f), f) for f in FILES) + '      </ul>')
+else:
+    intro = '파일은 노션 원본 페이지에 첨부되어 있습니다.'
+    files = ('      <p><a href="%s">노션 원본 페이지에서 샘플 데이터 받기</a></p>\n      <ul class="files">\n' % NOTION
+             + ''.join('        <li>%s</li>\n' % f for f in FILES) + '      </ul>')
+content = content.replace('{{FILES_INTRO}}', intro).replace('{{FILES}}', files)
+
 RESET = ('<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
          'html,body{height:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n')
 

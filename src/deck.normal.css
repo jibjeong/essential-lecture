@@ -12,3 +12,6 @@
 .deck:fullscreen .deck-bar{background:var(--bg)}
 .switch{display:block;margin-top:auto;border:2px solid var(--ink);padding:.5rem .7rem;text-decoration:none;font-size:.86rem;font-weight:700;text-align:center}
 .switch:hover{background:var(--yellow);color:#111}
+.dl{display:inline-block;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:.55rem 1rem;font-weight:700;text-decoration:none}
+.dl:hover{background:var(--yellow);color:#111}
+.files a{text-decoration-thickness:1px}
