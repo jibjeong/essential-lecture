@@ -190,8 +190,97 @@
     <li><p><strong>계정을 연결합니다.</strong> Settings → Models → Providers → +Connect에서 본인 ChatGPT 또는 Claude 계정을 연결하세요. 어려우면 설치만 하고 오셔도 됩니다.</p></li>
     <li><p><strong>ChatGPT 또는 Claude 유료 요금제</strong>가 필요합니다.</p></li>
     <li><p><strong>수업자료를 내려받습니다.</strong> <a href="https://drive.google.com/drive/folders/1WqU6kp5TdpWy00tmlkNIgLJVXQanbTji?usp=sharing">Google Drive 수업자료 폴더</a></p></li>
-    <li><p>CVAT 실습을 마쳤으면 이어서 <a href="#liver-train">간 분할 모델 학습</a>을 진행합니다.</p></li>
+    <li><p>준비가 끝나면 <a href="#cvat">CVAT로 간 영역 표시하기</a>, 이어서 <a href="#liver-train">간 분할 모델 학습</a> 순서로 진행합니다.</p></li>
   </ol>
+</section>
+
+<!-- ============ CVAT ============ -->
+<section class="lesson" id="cvat" data-nav="CVAT로 간 영역 표시하기" data-group="먼저 돌려두기" data-sub="수술 장면 10장에 정답 마스크를 직접 그리기" data-track>
+  <p class="eyebrow">CVAT 실습 <span class="tool">CVAT</span></p>
+  <h1>CVAT로 수술 장면에 간 영역 표시하기</h1>
+  <p class="lede">AI 모델은 사람이 그려 준 정답을 보고 배웁니다. 이 정답을 그리는 일이 아노테이션이고, CVAT는 브라우저에서 쓰는 아노테이션 도구입니다. 복강경 담낭절제술 장면 10장에 간 영역을 직접 그리고, 모델 학습에 쓰는 마스크 파일로 내보냅니다.</p>
+
+  <div class="note">
+    <p class="note-t">준비물</p>
+    <ul>
+      <li>CVAT 계정: <a href="https://app.cvat.ai/">app.cvat.ai</a>에서 무료로 가입합니다. 원내 CVAT가 있으면 그 주소를 씁니다.</li>
+      <li>실습 이미지: <a class="dl" href="files/cvat_practice_10frames.zip" download>실습 이미지 10장 받기 (ZIP)</a> 압축은 풀지 않습니다.</li>
+    </ul>
+    <p>수업에서는 10장에 45~60분을 잡습니다. 처음 두 장이 가장 오래 걸립니다.</p>
+  </div>
+  <p>아래 화면은 CVAT 2.84 버전에서 실습을 처음부터 끝까지 실제로 해 보며 캡처한 것입니다. app.cvat.ai는 버전에 따라 버튼 모양이나 위치가 조금 다를 수 있습니다.</p>
+
+  <h2>1. 작업(Task) 만들기</h2>
+  <ol class="steps">
+    <li><p>CVAT에 로그인합니다.</p>
+      <figure class="shot"><img src="img/cvat_login.webp" alt="CVAT 로그인 화면" loading="lazy"></figure></li>
+    <li><p>위쪽 메뉴에서 <strong>Tasks</strong>를 누르고, 오른쪽 위의 파란 <strong>+</strong> 버튼 → <strong>Create a new task</strong>를 누릅니다.</p>
+      <figure class="shot"><img src="img/cvat_plus.webp" alt="Tasks 화면 오른쪽 위 + 버튼과 Create a new task 메뉴" loading="lazy"></figure></li>
+    <li><p><strong>Name</strong>에 <code>liver_practice</code>를 적습니다. 그 아래 Labels에서 <strong>Add label</strong>을 누르고 이름에 <code>liver</code>를 적은 뒤 <strong>Continue</strong>를 누릅니다. 라벨 이름은 소문자 <code>liver</code>로 정확히 적습니다. 나중에 학습 코드가 이 이름을 찾습니다.</p>
+      <figure class="shot"><img src="img/cvat_label.webp" alt="작업 이름과 liver 라벨을 입력한 화면" loading="lazy"></figure>
+      <p>라벨 입력 칸이 하나 더 열리면 <strong>Cancel</strong>로 닫습니다. liver 하나만 있으면 됩니다.</p></li>
+    <li><p><strong>Select files</strong>의 My computer 영역을 눌러 받아 둔 <code>cvat_practice_10frames.zip</code>을 고릅니다. 파일 이름이 아래에 보이면 <strong>Submit &amp; Open</strong>을 누릅니다.</p>
+      <figure class="shot"><img src="img/cvat_files.webp" alt="ZIP 파일을 올리고 Submit & Open을 누르는 화면" loading="lazy"></figure></li>
+    <li><p>작업 화면이 열립니다. 아래쪽 Jobs 목록의 <strong>Job #1</strong>을 누르면 그리는 화면으로 들어갑니다.</p>
+      <figure class="shot"><img src="img/cvat_task.webp" alt="작업 화면. 아래 Jobs 목록에 Job #1이 보인다" loading="lazy"></figure></li>
+  </ol>
+
+  <h2>2. 간 영역 그리기</h2>
+  <figure class="shot"><img src="img/cvat_job.webp" alt="아노테이션 화면" loading="lazy"><figcaption>가운데가 수술 장면, 왼쪽이 그리기 도구, 위쪽이 저장과 장면 넘기기, 오른쪽이 그린 영역 목록입니다.</figcaption></figure>
+  <ol class="steps">
+    <li><p>왼쪽 도구 중 오각형 모양 <strong>Draw new polygon</strong>을 누릅니다. Label이 <code>liver</code>인지 확인하고 <strong>Shape</strong>를 누릅니다. <strong>Track은 누르지 않습니다.</strong></p>
+      <figure class="shot"><img src="img/cvat_polytool.webp" alt="다각형 도구를 누르면 나오는 창. Label은 liver, 아래에 Shape와 Track 버튼" loading="lazy"></figure></li>
+    <li><p>간의 경계를 따라 점을 하나씩 찍습니다. 곡선이 심한 곳은 촘촘히, 직선에 가까운 곳은 듬성듬성 찍으면 됩니다. 한 바퀴 돌았으면 키보드 <strong>N</strong>을 누르거나 위쪽의 <strong>Done</strong>을 누릅니다.</p>
+      <figure class="shot"><img src="img/cvat_drawing.webp" alt="간 경계를 따라 점을 찍고 있는 화면. 위쪽에 Done 버튼이 생긴다" loading="lazy"></figure></li>
+    <li><p>영역 하나가 완성되면 오른쪽 목록에 <code>liver</code> 항목이 생깁니다.</p>
+      <figure class="shot"><img src="img/cvat_poly1.webp" alt="다각형 하나가 완성된 화면" loading="lazy"></figure></li>
+    <li><p>담낭이나 기구에 가려 간이 둘로 나뉘어 보이면, 같은 방법으로 나머지 영역도 하나 더 그립니다. 오른쪽 아래 <strong>Opacity</strong>를 올리면 그린 영역이 색으로 채워져 빠진 곳이 잘 보입니다.</p>
+      <figure class="shot"><img src="img/cvat_frame1.webp" alt="간 영역 두 개를 모두 그리고 색을 채워 본 화면" loading="lazy"></figure></li>
+    <li><p>위쪽의 <strong>Save</strong>를 누릅니다. 단축키는 Ctrl+S입니다. 장면을 넘기기 전에 저장하는 습관을 들입니다.</p>
+      <figure class="shot"><img src="img/cvat_saved.webp" alt="Save 버튼" loading="lazy"></figure></li>
+    <li><p>위쪽 화살표 <strong>&gt;</strong>(단축키 F)로 다음 장면으로 넘어가 같은 일을 반복합니다. 파일 이름이 <code>liver_02.png</code>로 바뀐 것을 확인합니다. 10장을 모두 그립니다.</p>
+      <figure class="shot"><img src="img/cvat_next.webp" alt="다음 장면으로 넘어간 화면" loading="lazy"></figure></li>
+  </ol>
+
+  <h3>그릴 때 지킬 것</h3>
+  <ul>
+    <li><strong>보이는 간만 그립니다.</strong> 담낭, 지방, 기구, 가려진 부분은 넣지 않습니다. 추정해서 그리지 않습니다.</li>
+    <li>망설여지는 곳(반사광, 연기, 장막 경계)은 기준을 하나 정해 10장 모두 같은 기준으로 그립니다. 이 일관성이 정답의 품질을 좌우합니다.</li>
+    <li>잘못 찍었으면 위쪽 <strong>Undo</strong>(Ctrl+Z)로 되돌립니다. 완성한 뒤에는 점을 끌어서 고칠 수 있습니다.</li>
+    <li><strong>Track과 보간 기능은 쓰지 않습니다.</strong> 이 10장은 서로 떨어진 장면이라, 아무도 그리지 않은 영역이 정답처럼 만들어집니다.</li>
+  </ul>
+  <details>
+    <summary>점 찍기 대신 붓으로 칠하고 싶다면</summary>
+    <p>왼쪽 도구 중 붓 모양 <strong>Draw new mask</strong>를 누르고 <strong>Shape</strong>를 누르면 붓으로 칠할 수 있습니다. 다 칠한 뒤 N을 누르면 확정됩니다. 결과로 나오는 마스크 파일은 같습니다.</p>
+    <figure class="shot"><img src="img/cvat_brush.webp" alt="붓 도구(Draw new mask)를 누르면 나오는 창" loading="lazy"></figure>
+  </details>
+
+  <h2>3. 마스크 파일로 내보내기</h2>
+  <ol class="steps">
+    <li><p>마지막으로 한 번 더 Save를 누른 뒤, 왼쪽 위 <strong>Menu</strong> → <strong>Export job dataset</strong>을 누릅니다.</p>
+      <figure class="shot"><img src="img/cvat_menu.webp" alt="Menu를 누르면 나오는 목록. Export job dataset이 있다" loading="lazy"></figure></li>
+    <li><p><strong>Export format</strong>에서 <code>Segmentation mask 1.1</code>을 고릅니다. <strong>Save images</strong>는 꺼 둡니다. <strong>OK</strong>를 누릅니다.</p>
+      <figure class="shot"><img src="img/cvat_export.webp" alt="Export 창. 형식은 Segmentation mask 1.1, Save images는 꺼짐" loading="lazy"></figure></li>
+    <li><p>위쪽 메뉴의 <strong>Requests</strong>로 갑니다. Export Annotations 줄이 Finished가 되면 오른쪽 <strong>⋮</strong> → <strong>Download</strong>를 누릅니다.</p>
+      <figure class="shot"><img src="img/cvat_download.webp" alt="Requests 화면에서 Download를 누르는 모습" loading="lazy"></figure></li>
+    <li><p>받은 ZIP을 열어 확인합니다.</p>
+      <div class="tw"><table>
+        <thead><tr><th>ZIP 안의 것</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td><code>SegmentationClass/</code></td><td><code>liver_01.png</code>부터 <code>liver_10.png</code>까지 10장. 간은 색, 나머지는 검정으로 칠해진 마스크</td></tr>
+          <tr><td><code>SegmentationObject/</code></td><td>영역별로 색을 달리한 마스크</td></tr>
+          <tr><td><code>labelmap.txt</code></td><td>background와 liver의 색 정보</td></tr>
+        </tbody>
+      </table></div></li>
+  </ol>
+
+  <div class="note">
+    <p class="note-t">다음 단계</p>
+    <p>정답을 그리는 과정을 직접 해 봤습니다. 이제 <a href="#liver-train">간 분할 모델 학습</a>에서 준비된 정답 432쌍으로 모델을 실제로 학습합니다. 방금 그린 10장은 학습 자료에 자동으로 들어가지 않습니다.</p>
+  </div>
+
+  <h2>데이터 출처</h2>
+  <p>실습 이미지 10장은 공개 데이터 CholecSeg8k에서 만든 예제 영상의 장면을 768×432로 키운 것입니다. Hong W-Y 외, <a href="https://arxiv.org/abs/2012.12453">CholecSeg8k</a> (2020), <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. 비영리 교육용으로만 쓰고, 다시 배포할 때는 출처와 같은 조건을 유지합니다.</p>
 </section>
 
 <!-- ============ CVAT TRAIN ============ -->
