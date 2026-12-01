@@ -33,6 +33,8 @@ else:
     files = ('      <p><a href="%s">노션 원본 페이지에서 샘플 데이터 받기</a></p>\n      <ul class="files">\n' % NOTION
              + ''.join('        <li>%s</li>\n' % f for f in FILES) + '      </ul>')
 content = content.replace('{{FILES_INTRO}}', intro).replace('{{FILES}}', files)
+# 바깥 사이트로 나가는 링크는 새 창(탭)으로 열어 강의록 화면이 유지되게 한다.
+content = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', content)
 
 RESET = ('<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
          'html,body{height:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n')
