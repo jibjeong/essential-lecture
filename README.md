@@ -50,6 +50,10 @@ Claude Code에 "3번 실습에 이 내용 추가해줘"처럼 말로 시켜도 �
 - **GitHub Pages (현재 방식)**: `main`에 푸시하면 `.github/workflows/pages.yml`이 사이트를 다시 만들어 `gh-pages` 브랜치에 올리고, GitHub Pages가 그 브랜치를 서비스합니다. 주소는 https://jmleetpl.github.io/essential-lecture/ 입니다. 저장소 Settings → Pages의 Source가 "Deploy from a branch", 브랜치가 `gh-pages` / `(root)`여야 합니다.
 - **Vercel / Netlify**: 저장소를 연결하고 Build command `python3 build.py`, Output directory `site`로 설정합니다. 비공개 저장소도 됩니다.
 
+## 방문 통계
+
+두 버전 모두 GoatCounter 통계 코드가 들어 있습니다(`build.py`의 `COUNTER`). 쿠키를 쓰지 않고, 방문자 화면에는 아무것도 표시되지 않습니다. 날짜별 방문자 수는 https://essential-lecture.goatcounter.com/ 에 로그인해서 봅니다.
+
 ## claude.ai 아티팩트 버전
 
 `python3 build.py artifact`를 실행하면 `out/`에 아티팩트용 파일 두 개가 만들어집니다(글꼴 내장, 버전 전환 링크가 아티팩트 주소).

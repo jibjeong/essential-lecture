@@ -36,6 +36,9 @@ content = content.replace('{{FILES_INTRO}}', intro).replace('{{FILES}}', files)
 # 바깥 사이트로 나가는 링크는 새 창(탭)으로 열어 강의록 화면이 유지되게 한다.
 content = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', content)
 
+# 방문 통계(GoatCounter). 쿠키를 쓰지 않는다. 통계 화면: https://essential-lecture.goatcounter.com/
+COUNTER = '<script data-goatcounter="https://essential-lecture.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+
 RESET = ('<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
          'html,body{height:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n')
 
@@ -60,7 +63,7 @@ def make(kind, out, meter, other_url, other_label):
         i = page.index('<div class="shell">')
         page = ('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'
                 '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
-                '<meta name="robots" content="noindex,nofollow">\n' + RESET + page[:i] + '</head>\n<body>\n' + page[i:] + '\n</body>\n</html>\n')
+                '<meta name="robots" content="noindex,nofollow">\n' + RESET + page[:i] + '</head>\n<body>\n' + page[i:] + '\n' + COUNTER + '\n</body>\n</html>\n')
     os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     open(out, 'w', encoding='utf-8').write(page)
     print(out, os.path.getsize(out) // 1024, 'KB')
