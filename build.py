@@ -38,6 +38,20 @@ content = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" r
 
 # 방문 통계(GoatCounter). 쿠키를 쓰지 않는다. 통계 화면: https://essential-lecture.goatcounter.com/
 COUNTER = '<script data-goatcounter="https://essential-lecture.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
+# 목차 아래에 누적 방문 수를 표시한다. 숫자를 못 받아 오면 아무것도 표시하지 않는다.
+COUNTER += """
+<script>
+(function(){
+  var el=document.getElementById('gc-visits');if(!el||!window.fetch)return;
+  fetch('https://essential-lecture.goatcounter.com/counter/TOTAL.json')
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(d){
+      if(d.count_unique!=null&&d.count!=null)el.textContent='방문자 '+d.count_unique+' · 조회 '+d.count;
+      else if(d.count!=null)el.textContent='방문 '+d.count;
+    })
+    .catch(function(){});
+})();
+</script>"""
 
 RESET = ('<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
          'html,body{height:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n')
@@ -56,6 +70,8 @@ def make(kind, out, meter, other_url, other_label):
     head = R('src/%s.head.html' % kind).replace('</style>', R('src/deck.%s.css' % kind) + '</style>')
     head = head.replace('/*FONTS*/', fonts(), 1)
     switch = '<a class="switch" href="%s">%s</a>' % (other_url, other_label)
+    if TARGET == 'web':
+        switch += '\n  <div id="gc-visits" style="font-size:.78rem;opacity:.72;text-align:center;margin-top:-.45rem"></div>'
     body = content.replace('{{METER}}', meter).replace('{{SWITCH}}', switch)
     assert '{{' not in body, re.findall(r'\{\{\w+\}\}', body)
     page = head + body + R('src/%s.js.html' % kind) + R('src/deck.js.html')

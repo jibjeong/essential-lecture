@@ -217,6 +217,7 @@ h2 small{font-family:var(--ui);font-size:12px;background:var(--cyan);color:var(-
   <div class="meter"><span id="meterText">LV.1  EXP 0/17</span><div class="meter-bar" id="meterBar"></div></div>
   <nav class="nav" id="nav" aria-label="강의 목차"></nav>
   <a class="switch" href="index.html">일반 버전으로 보기</a>
+  <div id="gc-visits" style="font-size:.78rem;opacity:.72;text-align:center;margin-top:-.45rem"></div>
 </aside>
 <div class="scrim" id="scrim"></div>
 
@@ -1446,5 +1447,17 @@ https://github.com/revfactory/harness
 </script>
 
 <script data-goatcounter="https://essential-lecture.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('gc-visits');if(!el||!window.fetch)return;
+  fetch('https://essential-lecture.goatcounter.com/counter/TOTAL.json')
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(d){
+      if(d.count_unique!=null&&d.count!=null)el.textContent='방문자 '+d.count_unique+' · 조회 '+d.count;
+      else if(d.count!=null)el.textContent='방문 '+d.count;
+    })
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>

@@ -52,7 +52,7 @@ Claude Code에 "3번 실습에 이 내용 추가해줘"처럼 말로 시켜도 �
 
 ## 방문 통계
 
-두 버전 모두 GoatCounter 통계 코드가 들어 있습니다(`build.py`의 `COUNTER`). 쿠키를 쓰지 않고, 방문자 화면에는 아무것도 표시되지 않습니다. 날짜별 방문자 수는 https://essential-lecture.goatcounter.com/ 에 로그인해서 봅니다.
+두 버전 모두 GoatCounter 통계 코드가 들어 있습니다(`build.py`의 `COUNTER`). 쿠키를 쓰지 않고, 목차 아래에 누적 숫자(“방문자 N · 조회 N”)가 작게 표시됩니다. 이 표시는 GoatCounter 설정의 “Allow adding visitor counts on your website”가 켜져 있어야 나옵니다. 날짜별 방문자 수는 https://essential-lecture.goatcounter.com/ 에 로그인해서 봅니다.
 
 ## claude.ai 아티팩트 버전
 
