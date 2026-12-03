@@ -14,6 +14,7 @@ NORMAL_ARTIFACT = open('src/normal.url').read().strip()
 TARGET = sys.argv[1] if len(sys.argv) > 1 else 'web'
 R = lambda p: open(p, encoding='utf-8').read()
 
+import hashlib
 slides = sorted(f[:-5] for f in os.listdir('site/slides') if f.endswith('.webp') and f[:-5] not in EXCLUDE_SLIDES)
 content = R('src/content.html').replace('{{SLIDES}}', str(len(slides))) \
     .replace('{{SLIDELIST}}', ','.join(slides)).replace('{{SLIDE1}}', slides[0])
@@ -56,6 +57,13 @@ COUNTER += """
 RESET = ('<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
          'html,body{height:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n')
 
+# 슬라이드 이미지가 바뀌면 주소 뒤의 값이 달라져서, 브라우저가 예전 이미지를 다시 쓰지 않는다.
+_h = hashlib.md5()
+for _s in slides:
+    _h.update(open('site/slides/%s.webp' % _s, 'rb').read())
+SLIDE_VER = _h.hexdigest()[:8]
+content = content.replace('.webp" alt="슬라이드 1"', '.webp?v=%s" alt="슬라이드 1"' % SLIDE_VER)
+
 def fonts():
     out = ''
     for name in ('Galmuri11', 'Galmuri14'):
@@ -74,7 +82,7 @@ def make(kind, out, meter, other_url, other_label):
         switch += '\n  <div id="gc-visits" style="font-size:.78rem;opacity:.72;text-align:center;margin-top:-.45rem"></div>'
     body = content.replace('{{METER}}', meter).replace('{{SWITCH}}', switch)
     assert '{{' not in body, re.findall(r'\{\{\w+\}\}', body)
-    page = head + body + R('src/%s.js.html' % kind) + R('src/deck.js.html')
+    page = head + body + R('src/%s.js.html' % kind) + R('src/deck.js.html').replace("+'.webp'}", "+'.webp?v=%s'}" % SLIDE_VER)
     if TARGET == 'web':
         i = page.index('<div class="shell">')
         page = ('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'
